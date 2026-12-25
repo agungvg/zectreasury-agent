@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZecTreasury Agent — Shielded ZEC → BNB Chain</title>
+<meta name="description" content="Policy-guarded shielded ZEC wallet funding for BNB Chain AI agents. Dry-run demo, Noir Wallet send path.">
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><img src="logo.svg" alt="" width="44" height="44">
+<div><h1>ZecTreasury Agent</h1><p>Shielded ZEC → BNB Chain wallet funding, policy-guarded for AI agents</p></div></header>
+<main>
+<section class="card status"><h2>Live status</h2>
+<div class="grid">
+<div><span class="k">ZEC</span><strong id="zec">—</strong></div>
+<div><span class="k">BNB</span><strong id="bnb">—</strong></div>
+<div><span class="k">BSC block</span><strong id="block">—</strong></div>
+<div><span class="k">Noir Wallet</span><strong id="noir">checking…</strong></div>
+</div><p class="note" id="src">Fetching public CoinGecko + BSC RPC…</p></section>
+
+<section class="card"><h2>Funding intent (dry-run)</h2>
+<label>Amount (ZEC)<input id="amt" inputmode="decimal" value="0.1"></label>
+<label>Payout asset<select id="asset"><option>USDT</option><option>BNB</option></select></label>
+<label>BSC recipient<input id="bsc" value="0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe" spellcheck="false"></label>
+<button id="quote">Estimate payout</button>
+<button id="connect" class="ghost">Connect Noir Wallet</button>
+<pre id="out">Policy: max 0.5 ZEC/intent · 1.0 ZEC/day · shielded funding only.
+No keys held. No funds move in this demo. Real send requires Noir Wallet approval.</pre>
+</section>
+
+<section class="card"><h2>How it works</h2><ol>
+<li>Agent creates a policy-checked intent (caps, allowlist, shielded-only).</li>
+<li>User approves shielded ZEC send in Noir Wallet (<code>@noir-wallet/sdk</code>).</li>
+<li>Solver watches intake with a read-only UIVK; memo binds BSC recipient by hash only.</li>
+<li>Denomination bucket + delay window, then BNB/USDT payout to a fresh BSC address.</li>
+</ol><p class="note">Solver/UIVK watcher and BSC liquidity are production roadmap — labeled simulated in the repo harness. Crosslink finality is a Shielded Labs proposal on Feature Net, not mainnet.</p></section>
+</main>
+<footer>BNB Privacy Hackathon · Shielded Labs × NoirWallet track · MIT · Dry-run by construction</footer>
+<script src="app.js"></script></body></html>

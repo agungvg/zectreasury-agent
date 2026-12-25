@@ -1,0 +1,107 @@
+
+> zec-treasury-agent@0.1.0 demo
+> npm run build --silent && node dist/cli.js demo
+
+{
+  "product": "ZecTreasury Agent — shielded ZEC -> BNB Chain wallet funding (dry-run)",
+  "live": {
+    "zecUsd": 803.8,
+    "bnbUsd": 463.42,
+    "priceSource": "CoinGecko public API",
+    "bscBlock": 141322039,
+    "bscChainId": 56,
+    "rpcSource": "https://bsc-dataseed.bnbchain.org",
+    "fetchedAt": "2026-12-25T01:39:01.696Z",
+    "errors": []
+  },
+  "demoIntakeAddress": "u1d5mzfsh79vn6pg0kaytjeq8w4ur23clxd5mzfsh79vn6pg0kaytjeq8w4ur23clxmynewv",
+  "demoIntakeNote": "format-valid generated address, NOT a controlled wallet — do not send funds",
+  "intakeValidation": {
+    "valid": true,
+    "kind": "unified",
+    "network": "mainnet",
+    "shieldedCapable": true,
+    "memoCapable": true
+  },
+  "bscValidation": {
+    "valid": true,
+    "checksummed": "0xde0B295669a9FD93d5F28D9Ec85E40f4cb697BAe"
+  },
+  "intent": {
+    "id": "f10242e28ec8ada0",
+    "commitment": "f10242e28ec8ada04ab72a0692e28c90f4a9c8a0086f62ce70f81b563e61b392",
+    "bucketZec": "0.1",
+    "delayWindowMinutes": [
+      15,
+      120
+    ],
+    "zip321Uri": "zcash:u1d5mzfsh79vn6pg0kaytjeq8w4ur23clxd5mzfsh79vn6pg0kaytjeq8w4ur23clxmynewv?amount=0.1&memo=enQxOjAzNmIxZjZkNzJhOTJjOTU2M2ZiN2UzZGFkMmRlNjQ1NjQyYmU1Mzk",
+    "noirSendParams": {
+      "to": "u1d5mzfsh79vn6pg0kaytjeq8w4ur23clxd5mzfsh79vn6pg0kaytjeq8w4ur23clxmynewv",
+      "amount": "0.1",
+      "memo": "zt1:036b1f6d72a92c9563fb7e3dad2de645642be539",
+      "fundingSource": "shielded"
+    },
+    "memoBinding": "036b1f6d72a92c9563fb7e3dad2de645642be5393ebb98db5bc80a3d03ff8cea",
+    "status": "DRY_RUN_CREATED_NOT_SENT",
+    "verdict": {
+      "allow": true,
+      "blocks": [],
+      "warnings": [
+        "no BSC allowlist configured — any valid recipient allowed"
+      ]
+    },
+    "quote": {
+      "amountZec": "0.1",
+      "payoutAsset": "USDT",
+      "zecUsd": 803.8,
+      "bnbUsd": 463.42,
+      "grossUsd": 80.38,
+      "solverFeeBps": 50,
+      "estimatedPayout": "79.98",
+      "priceSource": "CoinGecko public API",
+      "pricedAt": "2026-12-25T01:39:01.697Z",
+      "label": "ESTIMATE_NOT_A_LOCKED_QUOTE"
+    }
+  },
+  "lifecycle": [
+    {
+      "step": 1,
+      "state": "intent_created",
+      "intentId": "f10242e28ec8ada0",
+      "note": "real: policy-checked intent + ZIP-321 URI + Noir SDK send params"
+    },
+    {
+      "step": 2,
+      "state": "shielded_leg_detected_via_uivk_SIMULATED",
+      "intentId": "f10242e28ec8ada0",
+      "note": "harness only — production needs solver UIVK watcher, BSC liquidity, and Crosslink/confirmation policy"
+    },
+    {
+      "step": 3,
+      "state": "confirmations_wait_SIMULATED",
+      "intentId": "f10242e28ec8ada0",
+      "note": "harness only — production needs solver UIVK watcher, BSC liquidity, and Crosslink/confirmation policy"
+    },
+    {
+      "step": 4,
+      "state": "bucket_delay_window_SIMULATED",
+      "intentId": "f10242e28ec8ada0",
+      "note": "harness only — production needs solver UIVK watcher, BSC liquidity, and Crosslink/confirmation policy"
+    },
+    {
+      "step": 5,
+      "state": "bsc_payout_SIMULATED",
+      "intentId": "f10242e28ec8ada0",
+      "note": "harness only — production needs solver UIVK watcher, BSC liquidity, and Crosslink/confirmation policy"
+    },
+    {
+      "step": 6,
+      "state": "complete_SIMULATED",
+      "intentId": "f10242e28ec8ada0",
+      "note": "harness only — production needs solver UIVK watcher, BSC liquidity, and Crosslink/confirmation policy"
+    }
+  ],
+  "policyRefusalProof": "policy blocked intent: policy shieldedOnly: transparent funding source refused (leaks sender balance/history); amount 2 ZEC exceeds per-intent cap 0.5 ZEC; rolling 24h total would exceed daily cap 1.0 ZEC",
+  "realSendPath": "Noir Wallet extension approval via @noir-wallet/sdk zcash.sendTransaction(noirSendParams); solver UIVK watcher + BSC liquidity = production roadmap"
+}
