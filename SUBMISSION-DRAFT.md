@@ -1,8 +1,8 @@
 # Submission draft — ZecTreasury Agent (Shielded Labs × NoirWallet, $10k)
 
-4 links (placeholders until Lyso tap — nothing published yet):
-- Codebase: <github repo URL>
-- App website: <deployed web URL>
+4 links (repo+website live 2026-12-25):
+- Codebase: https://github.com/agungvg/zectreasury-agent
+- App website: https://zectreasury-agent.vercel.app
 - X introduction: <X post URL>
 - Video pitch: <video URL> (local: docs/demo.mp4)
 
